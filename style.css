@@ -12,6 +12,10 @@
   --gray-500: hsl(0, 0%, 42%);
   --gray-950: hsl(0, 0%, 7%);
   --black: hsl(0, 0%, 0%);
+  --global-color-focus-ring: var(--black);
+  --global-style-focus-ring: solid;
+  --global-width-focus-ring: 3px;
+  --global-offset-focus-ring: 0.2lh;
 }
 
 /* Box sizing rules */
@@ -91,6 +95,31 @@ picture {
 /* Anything that has been anchored to should have extra scroll margin */
 :target {
   scroll-margin-block: 5ex;
+}
+
+:focus {
+  outline-color: var(--color-focus-ring, var(--global-color-focus-ring));
+  outline-style: var(--style-focus-ring, var(--global-style-focus-ring));
+  outline-width: var(--width-focus-ring, var(--global-width-focus-ring));
+  outline-offset: var(--offset-focus-ring, var(--global-offset-focus-ring));
+}
+
+@supports selector(: focus-visible) {
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline-color: var(--color-focus-ring, var(--global-color-focus-ring));
+    outline-style: var(--style-focus-ring, var(--global-style-focus-ring));
+    outline-width: var(--width-focus-ring, var(--global-width-focus-ring));
+    outline-offset: var(--offset-focus-ring, var(--global-offset-focus-ring));
+  }
+}
+
+@supports (-moz-appearance: none) {
+  :root {
+    --offset-focus-ring: 0.2ex;
+  }
 }
 
 figure {
