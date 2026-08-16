@@ -227,6 +227,7 @@ h2 {
   border-radius: 4px;
   font-weight: 800;
   font-size: 0.9rem;
+  margin: 0;
 }
 
 .sr-only {
